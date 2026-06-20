@@ -1,0 +1,282 @@
+/* ============================================================
+   TERRA NUTRI — RESPONSIVE CSS
+   Mobile First Breakpoints: 480 | 768 | 1024 | 1440
+   ============================================================ */
+
+/* ── 1440px+ (Large Displays) ── */
+@media (min-width: 1440px) {
+  .hero__title {
+    font-size: 4.25rem;
+  }
+
+  .substrates__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ── Below 1024px (Tablets) ── */
+@media (max-width: 1024px) {
+  .container {
+    padding: 0 var(--space-md);
+  }
+
+  /* Navbar */
+  .navbar__nav,
+  .navbar__cta {
+    display: none;
+  }
+
+  .navbar__hamburger {
+    display: flex;
+  }
+
+  /* Hero */
+  .hero__stats-inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero__stat:nth-child(2) {
+    border-right: none;
+  }
+
+  /* About */
+  .about__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-2xl);
+  }
+
+  .about__content {
+    padding-left: 0;
+  }
+
+  .about__image-accent {
+    width: 160px;
+    height: 160px;
+    right: 1rem;
+    bottom: -1rem;
+  }
+
+  .about__counters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .counter-item:nth-child(2) {
+    border-right: none;
+  }
+
+  /* Substrates */
+  .substrates__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Applications */
+  .application-block {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .application-block--reverse {
+    direction: ltr;
+  }
+
+  /* Benefits strip */
+  .benefits-strip__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Why us */
+  .why-us__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Footer */
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-xl);
+  }
+}
+
+/* ── Below 768px (Mobile) ── */
+@media (max-width: 768px) {
+  :root {
+    --space-4xl: 5rem;
+    --space-3xl: 4rem;
+  }
+
+  /* Hero */
+  .hero__content {
+    padding: 7rem 0 8rem;
+  }
+
+  .hero__title {
+    font-size: clamp(1.875rem, 8vw, 2.5rem);
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero__stats-inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero__stat {
+    padding: 1rem var(--space-md);
+  }
+
+  .hero__stat-number {
+    font-size: 1.5rem;
+  }
+
+  /* About */
+  .about__features {
+    grid-template-columns: 1fr;
+  }
+
+  .about__image-main {
+    height: 320px;
+  }
+
+  .about__image-badge {
+    left: 1rem;
+    top: 1rem;
+  }
+
+  .about__counters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Substrates */
+  .substrates__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Applications */
+  .application-block__image {
+    height: 280px;
+  }
+
+  .benefits-strip__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Why us */
+  .why-us__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .why-us__cta-block {
+    padding: var(--space-2xl) var(--space-lg);
+  }
+
+  .why-us__cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .why-us__cta-actions .btn {
+    justify-content: center;
+  }
+
+  /* Footer */
+  .footer__grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  /* WhatsApp */
+  .whatsapp-float {
+    bottom: 1.5rem;
+    right: 1.5rem;
+  }
+
+  .whatsapp-float__btn {
+    width: 54px;
+    height: 54px;
+    font-size: 1.5rem;
+  }
+}
+
+/* ── Below 480px (Small Mobile) ── */
+@media (max-width: 480px) {
+  :root {
+    --space-4xl: 4rem;
+    --space-3xl: 3rem;
+  }
+
+  .container {
+    padding: 0 var(--space-sm);
+  }
+
+  .hero__title {
+    font-size: clamp(1.75rem, 9vw, 2.25rem);
+  }
+
+  .hero__subtitle {
+    font-size: 0.9375rem;
+  }
+
+  .hero__stats-inner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about__counters {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .counter-number {
+    font-size: 2rem;
+  }
+
+  .substrate-card__image-wrapper {
+    height: 180px;
+  }
+
+  .benefits-strip__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .section-title {
+    font-size: 1.625rem;
+  }
+
+  .btn {
+    padding: 0.8125rem 1.5rem;
+    font-size: 0.875rem;
+  }
+
+  .btn--lg {
+    padding: 0.9375rem 1.75rem;
+    font-size: 0.9375rem;
+  }
+}
+
+/* ── Print ── */
+@media print {
+  .navbar,
+  .whatsapp-float,
+  .mobile-menu {
+    display: none !important;
+  }
+
+  .hero {
+    min-height: auto;
+    padding: 2rem 0;
+  }
+
+  * {
+    color: #000 !important;
+    background: #fff !important;
+  }
+}

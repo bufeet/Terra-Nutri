@@ -1,0 +1,213 @@
+/* ============================================================
+   TERRA NUTRI — ANIMATIONS CSS
+   ============================================================ */
+
+/* ── Base GSAP animation states ── */
+.fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.fade-in {
+  opacity: 0;
+}
+
+.fade-left {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+.fade-right {
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+.scale-in {
+  opacity: 0;
+  transform: scale(0.9);
+}
+
+/* ── Loading screen ── */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  background: var(--color-forest-dark);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.page-loader__logo {
+  height: 60px;
+  filter: brightness(0) invert(1);
+  animation: loaderPulse 1.5s ease-in-out infinite;
+}
+
+.page-loader__bar {
+  width: 200px;
+  height: 3px;
+  background: rgba(255,255,255,0.1);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.page-loader__progress {
+  height: 100%;
+  background: var(--color-primary-green);
+  border-radius: var(--radius-full);
+  width: 0%;
+  animation: loaderProgress 1.2s ease-out forwards;
+}
+
+@keyframes loaderPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.7; transform: scale(0.97); }
+}
+
+@keyframes loaderProgress {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+/* ── Hover micro-interactions ── */
+.hover-lift {
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ── Button ripple effect ── */
+.btn-ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+  transform: scale(0);
+  opacity: 0;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+.btn-ripple:active::after {
+  transform: scale(2.5);
+  opacity: 1;
+  transition: 0s;
+}
+
+/* ── Section reveal line ── */
+.reveal-line {
+  overflow: hidden;
+  display: block;
+}
+
+.reveal-line__inner {
+  display: block;
+  transform: translateY(100%);
+}
+
+/* ── Gradient text animation ── */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-primary-green-light), var(--color-primary-green), var(--color-primary-green-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200% 200%;
+  animation: gradientShift 4s ease infinite;
+}
+
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ── Number counter animation ── */
+.counter-number {
+  display: inline-block;
+}
+
+/* ── Image parallax wrapper ── */
+.parallax-wrapper {
+  overflow: hidden;
+}
+
+.parallax-img {
+  will-change: transform;
+}
+
+/* ── Card stagger animation ── */
+.stagger-item {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+/* ── Smooth section transitions ── */
+.section-transition {
+  position: relative;
+}
+
+.section-transition::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 80px;
+  background: inherit;
+  clip-path: ellipse(55% 100% at 50% 0%);
+}
+
+/* ── Floating elements ── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.float-element {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ── Shimmer loading effect ── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* ── Active nav indicator ── */
+.navbar__link {
+  position: relative;
+}
+
+.navbar__link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%) scaleX(0);
+  width: 80%;
+  height: 2px;
+  background: var(--color-primary-green-light);
+  border-radius: var(--radius-full);
+  transition: transform var(--transition-fast);
+}
+
+.navbar__link.active::after,
+.navbar__link:hover::after {
+  transform: translateX(-50%) scaleX(1);
+}
